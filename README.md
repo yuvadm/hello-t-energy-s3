@@ -30,17 +30,17 @@ Then edit `config.h` with your WiFi and MQTT settings.
 ## Build & Upload
 
 ```bash
-# Find your port
-arduino-cli board list
+make compile    # compile only
+make upload     # upload only
+make monitor    # serial monitor
+make flash      # compile + upload
+make all        # compile + upload + monitor
+```
 
-# Compile
-arduino-cli compile --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi" .
+If your port differs from `/dev/ttyACM0`, override it:
 
-# Upload (replace /dev/ttyACM0 with your port)
-arduino-cli upload --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi" --port /dev/ttyACM0 .
-
-# Monitor
-arduino-cli monitor --port /dev/ttyACM0 --config baudrate=115200
+```bash
+make flash PORT=/dev/ttyUSB0
 ```
 
 ## Expected Output
